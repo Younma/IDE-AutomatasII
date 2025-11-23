@@ -1,0 +1,1411 @@
+Created by PLY version 3.11 (http://www.dabeaz.com/ply)
+
+Grammar
+
+Rule 0     S' -> programa
+Rule 1     programa -> INICIO sentencias FIN
+Rule 2     programa -> INICIO FIN
+Rule 3     sentencias -> sentencias sentencia
+Rule 4     sentencias -> sentencia
+Rule 5     sentencia -> ID IGUAL expresion
+Rule 6     sentencia -> ESCRIBIR expresion
+Rule 7     sentencia -> SI expresion ENTONCES sentencias FIN_SI
+Rule 8     sentencia -> SI expresion ENTONCES sentencias SINO sentencias FIN_SI
+Rule 9     sentencia -> MIENTRAS expresion HACER sentencias FIN_MIENTRAS
+Rule 10    expresion -> expresion MAS expresion
+Rule 11    expresion -> expresion MENOS expresion
+Rule 12    expresion -> expresion MULT expresion
+Rule 13    expresion -> expresion DIV expresion
+Rule 14    expresion -> expresion MAYOR expresion
+Rule 15    expresion -> expresion MENOR expresion
+Rule 16    expresion -> expresion MAYORIGUAL expresion
+Rule 17    expresion -> expresion MENORIGUAL expresion
+Rule 18    expresion -> expresion IGUALIGUAL expresion
+Rule 19    expresion -> MENOS expresion
+Rule 20    expresion -> PARENIZQ expresion PARENDER
+Rule 21    expresion -> ID
+Rule 22    expresion -> NUMERO
+Rule 23    expresion -> STRING
+
+Terminals, with rules where they appear
+
+DIV                  : 13
+ENTONCES             : 7 8
+ESCRIBIR             : 6
+FIN                  : 1 2
+FIN_MIENTRAS         : 9
+FIN_SI               : 7 8
+HACER                : 9
+ID                   : 5 21
+IGUAL                : 5
+IGUALIGUAL           : 18
+INICIO               : 1 2
+MAS                  : 10
+MAYOR                : 14
+MAYORIGUAL           : 16
+MENOR                : 15
+MENORIGUAL           : 17
+MENOS                : 11 19
+MIENTRAS             : 9
+MULT                 : 12
+NUMERO               : 22
+PARENDER             : 20
+PARENIZQ             : 20
+SI                   : 7 8
+SINO                 : 8
+STRING               : 23
+error                : 
+
+Nonterminals, with rules where they appear
+
+expresion            : 5 6 7 8 9 10 10 11 11 12 12 13 13 14 14 15 15 16 16 17 17 18 18 19 20
+programa             : 0
+sentencia            : 3 4
+sentencias           : 1 3 7 8 8 9
+
+Parsing method: LALR
+
+state 0
+
+    (0) S' -> . programa
+    (1) programa -> . INICIO sentencias FIN
+    (2) programa -> . INICIO FIN
+
+    INICIO          shift and go to state 2
+
+    programa                       shift and go to state 1
+
+state 1
+
+    (0) S' -> programa .
+
+
+
+state 2
+
+    (1) programa -> INICIO . sentencias FIN
+    (2) programa -> INICIO . FIN
+    (3) sentencias -> . sentencias sentencia
+    (4) sentencias -> . sentencia
+    (5) sentencia -> . ID IGUAL expresion
+    (6) sentencia -> . ESCRIBIR expresion
+    (7) sentencia -> . SI expresion ENTONCES sentencias FIN_SI
+    (8) sentencia -> . SI expresion ENTONCES sentencias SINO sentencias FIN_SI
+    (9) sentencia -> . MIENTRAS expresion HACER sentencias FIN_MIENTRAS
+
+    FIN             shift and go to state 4
+    ID              shift and go to state 6
+    ESCRIBIR        shift and go to state 7
+    SI              shift and go to state 8
+    MIENTRAS        shift and go to state 9
+
+    sentencias                     shift and go to state 3
+    sentencia                      shift and go to state 5
+
+state 3
+
+    (1) programa -> INICIO sentencias . FIN
+    (3) sentencias -> sentencias . sentencia
+    (5) sentencia -> . ID IGUAL expresion
+    (6) sentencia -> . ESCRIBIR expresion
+    (7) sentencia -> . SI expresion ENTONCES sentencias FIN_SI
+    (8) sentencia -> . SI expresion ENTONCES sentencias SINO sentencias FIN_SI
+    (9) sentencia -> . MIENTRAS expresion HACER sentencias FIN_MIENTRAS
+
+    FIN             shift and go to state 10
+    ID              shift and go to state 6
+    ESCRIBIR        shift and go to state 7
+    SI              shift and go to state 8
+    MIENTRAS        shift and go to state 9
+
+    sentencia                      shift and go to state 11
+
+state 4
+
+    (2) programa -> INICIO FIN .
+
+    $end            reduce using rule 2 (programa -> INICIO FIN .)
+
+
+state 5
+
+    (4) sentencias -> sentencia .
+
+    FIN             reduce using rule 4 (sentencias -> sentencia .)
+    ID              reduce using rule 4 (sentencias -> sentencia .)
+    ESCRIBIR        reduce using rule 4 (sentencias -> sentencia .)
+    SI              reduce using rule 4 (sentencias -> sentencia .)
+    MIENTRAS        reduce using rule 4 (sentencias -> sentencia .)
+    FIN_SI          reduce using rule 4 (sentencias -> sentencia .)
+    SINO            reduce using rule 4 (sentencias -> sentencia .)
+    FIN_MIENTRAS    reduce using rule 4 (sentencias -> sentencia .)
+
+
+state 6
+
+    (5) sentencia -> ID . IGUAL expresion
+
+    IGUAL           shift and go to state 12
+
+
+state 7
+
+    (6) sentencia -> ESCRIBIR . expresion
+    (10) expresion -> . expresion MAS expresion
+    (11) expresion -> . expresion MENOS expresion
+    (12) expresion -> . expresion MULT expresion
+    (13) expresion -> . expresion DIV expresion
+    (14) expresion -> . expresion MAYOR expresion
+    (15) expresion -> . expresion MENOR expresion
+    (16) expresion -> . expresion MAYORIGUAL expresion
+    (17) expresion -> . expresion MENORIGUAL expresion
+    (18) expresion -> . expresion IGUALIGUAL expresion
+    (19) expresion -> . MENOS expresion
+    (20) expresion -> . PARENIZQ expresion PARENDER
+    (21) expresion -> . ID
+    (22) expresion -> . NUMERO
+    (23) expresion -> . STRING
+
+    MENOS           shift and go to state 14
+    PARENIZQ        shift and go to state 15
+    ID              shift and go to state 16
+    NUMERO          shift and go to state 17
+    STRING          shift and go to state 18
+
+    expresion                      shift and go to state 13
+
+state 8
+
+    (7) sentencia -> SI . expresion ENTONCES sentencias FIN_SI
+    (8) sentencia -> SI . expresion ENTONCES sentencias SINO sentencias FIN_SI
+    (10) expresion -> . expresion MAS expresion
+    (11) expresion -> . expresion MENOS expresion
+    (12) expresion -> . expresion MULT expresion
+    (13) expresion -> . expresion DIV expresion
+    (14) expresion -> . expresion MAYOR expresion
+    (15) expresion -> . expresion MENOR expresion
+    (16) expresion -> . expresion MAYORIGUAL expresion
+    (17) expresion -> . expresion MENORIGUAL expresion
+    (18) expresion -> . expresion IGUALIGUAL expresion
+    (19) expresion -> . MENOS expresion
+    (20) expresion -> . PARENIZQ expresion PARENDER
+    (21) expresion -> . ID
+    (22) expresion -> . NUMERO
+    (23) expresion -> . STRING
+
+    MENOS           shift and go to state 14
+    PARENIZQ        shift and go to state 15
+    ID              shift and go to state 16
+    NUMERO          shift and go to state 17
+    STRING          shift and go to state 18
+
+    expresion                      shift and go to state 19
+
+state 9
+
+    (9) sentencia -> MIENTRAS . expresion HACER sentencias FIN_MIENTRAS
+    (10) expresion -> . expresion MAS expresion
+    (11) expresion -> . expresion MENOS expresion
+    (12) expresion -> . expresion MULT expresion
+    (13) expresion -> . expresion DIV expresion
+    (14) expresion -> . expresion MAYOR expresion
+    (15) expresion -> . expresion MENOR expresion
+    (16) expresion -> . expresion MAYORIGUAL expresion
+    (17) expresion -> . expresion MENORIGUAL expresion
+    (18) expresion -> . expresion IGUALIGUAL expresion
+    (19) expresion -> . MENOS expresion
+    (20) expresion -> . PARENIZQ expresion PARENDER
+    (21) expresion -> . ID
+    (22) expresion -> . NUMERO
+    (23) expresion -> . STRING
+
+    MENOS           shift and go to state 14
+    PARENIZQ        shift and go to state 15
+    ID              shift and go to state 16
+    NUMERO          shift and go to state 17
+    STRING          shift and go to state 18
+
+    expresion                      shift and go to state 20
+
+state 10
+
+    (1) programa -> INICIO sentencias FIN .
+
+    $end            reduce using rule 1 (programa -> INICIO sentencias FIN .)
+
+
+state 11
+
+    (3) sentencias -> sentencias sentencia .
+
+    FIN             reduce using rule 3 (sentencias -> sentencias sentencia .)
+    ID              reduce using rule 3 (sentencias -> sentencias sentencia .)
+    ESCRIBIR        reduce using rule 3 (sentencias -> sentencias sentencia .)
+    SI              reduce using rule 3 (sentencias -> sentencias sentencia .)
+    MIENTRAS        reduce using rule 3 (sentencias -> sentencias sentencia .)
+    FIN_SI          reduce using rule 3 (sentencias -> sentencias sentencia .)
+    SINO            reduce using rule 3 (sentencias -> sentencias sentencia .)
+    FIN_MIENTRAS    reduce using rule 3 (sentencias -> sentencias sentencia .)
+
+
+state 12
+
+    (5) sentencia -> ID IGUAL . expresion
+    (10) expresion -> . expresion MAS expresion
+    (11) expresion -> . expresion MENOS expresion
+    (12) expresion -> . expresion MULT expresion
+    (13) expresion -> . expresion DIV expresion
+    (14) expresion -> . expresion MAYOR expresion
+    (15) expresion -> . expresion MENOR expresion
+    (16) expresion -> . expresion MAYORIGUAL expresion
+    (17) expresion -> . expresion MENORIGUAL expresion
+    (18) expresion -> . expresion IGUALIGUAL expresion
+    (19) expresion -> . MENOS expresion
+    (20) expresion -> . PARENIZQ expresion PARENDER
+    (21) expresion -> . ID
+    (22) expresion -> . NUMERO
+    (23) expresion -> . STRING
+
+    MENOS           shift and go to state 14
+    PARENIZQ        shift and go to state 15
+    ID              shift and go to state 16
+    NUMERO          shift and go to state 17
+    STRING          shift and go to state 18
+
+    expresion                      shift and go to state 21
+
+state 13
+
+    (6) sentencia -> ESCRIBIR expresion .
+    (10) expresion -> expresion . MAS expresion
+    (11) expresion -> expresion . MENOS expresion
+    (12) expresion -> expresion . MULT expresion
+    (13) expresion -> expresion . DIV expresion
+    (14) expresion -> expresion . MAYOR expresion
+    (15) expresion -> expresion . MENOR expresion
+    (16) expresion -> expresion . MAYORIGUAL expresion
+    (17) expresion -> expresion . MENORIGUAL expresion
+    (18) expresion -> expresion . IGUALIGUAL expresion
+
+    FIN             reduce using rule 6 (sentencia -> ESCRIBIR expresion .)
+    ID              reduce using rule 6 (sentencia -> ESCRIBIR expresion .)
+    ESCRIBIR        reduce using rule 6 (sentencia -> ESCRIBIR expresion .)
+    SI              reduce using rule 6 (sentencia -> ESCRIBIR expresion .)
+    MIENTRAS        reduce using rule 6 (sentencia -> ESCRIBIR expresion .)
+    FIN_SI          reduce using rule 6 (sentencia -> ESCRIBIR expresion .)
+    SINO            reduce using rule 6 (sentencia -> ESCRIBIR expresion .)
+    FIN_MIENTRAS    reduce using rule 6 (sentencia -> ESCRIBIR expresion .)
+    MAS             shift and go to state 22
+    MENOS           shift and go to state 23
+    MULT            shift and go to state 24
+    DIV             shift and go to state 25
+    MAYOR           shift and go to state 26
+    MENOR           shift and go to state 27
+    MAYORIGUAL      shift and go to state 28
+    MENORIGUAL      shift and go to state 29
+    IGUALIGUAL      shift and go to state 30
+
+
+state 14
+
+    (19) expresion -> MENOS . expresion
+    (10) expresion -> . expresion MAS expresion
+    (11) expresion -> . expresion MENOS expresion
+    (12) expresion -> . expresion MULT expresion
+    (13) expresion -> . expresion DIV expresion
+    (14) expresion -> . expresion MAYOR expresion
+    (15) expresion -> . expresion MENOR expresion
+    (16) expresion -> . expresion MAYORIGUAL expresion
+    (17) expresion -> . expresion MENORIGUAL expresion
+    (18) expresion -> . expresion IGUALIGUAL expresion
+    (19) expresion -> . MENOS expresion
+    (20) expresion -> . PARENIZQ expresion PARENDER
+    (21) expresion -> . ID
+    (22) expresion -> . NUMERO
+    (23) expresion -> . STRING
+
+    MENOS           shift and go to state 14
+    PARENIZQ        shift and go to state 15
+    ID              shift and go to state 16
+    NUMERO          shift and go to state 17
+    STRING          shift and go to state 18
+
+    expresion                      shift and go to state 31
+
+state 15
+
+    (20) expresion -> PARENIZQ . expresion PARENDER
+    (10) expresion -> . expresion MAS expresion
+    (11) expresion -> . expresion MENOS expresion
+    (12) expresion -> . expresion MULT expresion
+    (13) expresion -> . expresion DIV expresion
+    (14) expresion -> . expresion MAYOR expresion
+    (15) expresion -> . expresion MENOR expresion
+    (16) expresion -> . expresion MAYORIGUAL expresion
+    (17) expresion -> . expresion MENORIGUAL expresion
+    (18) expresion -> . expresion IGUALIGUAL expresion
+    (19) expresion -> . MENOS expresion
+    (20) expresion -> . PARENIZQ expresion PARENDER
+    (21) expresion -> . ID
+    (22) expresion -> . NUMERO
+    (23) expresion -> . STRING
+
+    MENOS           shift and go to state 14
+    PARENIZQ        shift and go to state 15
+    ID              shift and go to state 16
+    NUMERO          shift and go to state 17
+    STRING          shift and go to state 18
+
+    expresion                      shift and go to state 32
+
+state 16
+
+    (21) expresion -> ID .
+
+    MAS             reduce using rule 21 (expresion -> ID .)
+    MENOS           reduce using rule 21 (expresion -> ID .)
+    MULT            reduce using rule 21 (expresion -> ID .)
+    DIV             reduce using rule 21 (expresion -> ID .)
+    MAYOR           reduce using rule 21 (expresion -> ID .)
+    MENOR           reduce using rule 21 (expresion -> ID .)
+    MAYORIGUAL      reduce using rule 21 (expresion -> ID .)
+    MENORIGUAL      reduce using rule 21 (expresion -> ID .)
+    IGUALIGUAL      reduce using rule 21 (expresion -> ID .)
+    FIN             reduce using rule 21 (expresion -> ID .)
+    ID              reduce using rule 21 (expresion -> ID .)
+    ESCRIBIR        reduce using rule 21 (expresion -> ID .)
+    SI              reduce using rule 21 (expresion -> ID .)
+    MIENTRAS        reduce using rule 21 (expresion -> ID .)
+    FIN_SI          reduce using rule 21 (expresion -> ID .)
+    SINO            reduce using rule 21 (expresion -> ID .)
+    FIN_MIENTRAS    reduce using rule 21 (expresion -> ID .)
+    ENTONCES        reduce using rule 21 (expresion -> ID .)
+    HACER           reduce using rule 21 (expresion -> ID .)
+    PARENDER        reduce using rule 21 (expresion -> ID .)
+
+
+state 17
+
+    (22) expresion -> NUMERO .
+
+    MAS             reduce using rule 22 (expresion -> NUMERO .)
+    MENOS           reduce using rule 22 (expresion -> NUMERO .)
+    MULT            reduce using rule 22 (expresion -> NUMERO .)
+    DIV             reduce using rule 22 (expresion -> NUMERO .)
+    MAYOR           reduce using rule 22 (expresion -> NUMERO .)
+    MENOR           reduce using rule 22 (expresion -> NUMERO .)
+    MAYORIGUAL      reduce using rule 22 (expresion -> NUMERO .)
+    MENORIGUAL      reduce using rule 22 (expresion -> NUMERO .)
+    IGUALIGUAL      reduce using rule 22 (expresion -> NUMERO .)
+    FIN             reduce using rule 22 (expresion -> NUMERO .)
+    ID              reduce using rule 22 (expresion -> NUMERO .)
+    ESCRIBIR        reduce using rule 22 (expresion -> NUMERO .)
+    SI              reduce using rule 22 (expresion -> NUMERO .)
+    MIENTRAS        reduce using rule 22 (expresion -> NUMERO .)
+    FIN_SI          reduce using rule 22 (expresion -> NUMERO .)
+    SINO            reduce using rule 22 (expresion -> NUMERO .)
+    FIN_MIENTRAS    reduce using rule 22 (expresion -> NUMERO .)
+    ENTONCES        reduce using rule 22 (expresion -> NUMERO .)
+    HACER           reduce using rule 22 (expresion -> NUMERO .)
+    PARENDER        reduce using rule 22 (expresion -> NUMERO .)
+
+
+state 18
+
+    (23) expresion -> STRING .
+
+    MAS             reduce using rule 23 (expresion -> STRING .)
+    MENOS           reduce using rule 23 (expresion -> STRING .)
+    MULT            reduce using rule 23 (expresion -> STRING .)
+    DIV             reduce using rule 23 (expresion -> STRING .)
+    MAYOR           reduce using rule 23 (expresion -> STRING .)
+    MENOR           reduce using rule 23 (expresion -> STRING .)
+    MAYORIGUAL      reduce using rule 23 (expresion -> STRING .)
+    MENORIGUAL      reduce using rule 23 (expresion -> STRING .)
+    IGUALIGUAL      reduce using rule 23 (expresion -> STRING .)
+    FIN             reduce using rule 23 (expresion -> STRING .)
+    ID              reduce using rule 23 (expresion -> STRING .)
+    ESCRIBIR        reduce using rule 23 (expresion -> STRING .)
+    SI              reduce using rule 23 (expresion -> STRING .)
+    MIENTRAS        reduce using rule 23 (expresion -> STRING .)
+    FIN_SI          reduce using rule 23 (expresion -> STRING .)
+    SINO            reduce using rule 23 (expresion -> STRING .)
+    FIN_MIENTRAS    reduce using rule 23 (expresion -> STRING .)
+    ENTONCES        reduce using rule 23 (expresion -> STRING .)
+    HACER           reduce using rule 23 (expresion -> STRING .)
+    PARENDER        reduce using rule 23 (expresion -> STRING .)
+
+
+state 19
+
+    (7) sentencia -> SI expresion . ENTONCES sentencias FIN_SI
+    (8) sentencia -> SI expresion . ENTONCES sentencias SINO sentencias FIN_SI
+    (10) expresion -> expresion . MAS expresion
+    (11) expresion -> expresion . MENOS expresion
+    (12) expresion -> expresion . MULT expresion
+    (13) expresion -> expresion . DIV expresion
+    (14) expresion -> expresion . MAYOR expresion
+    (15) expresion -> expresion . MENOR expresion
+    (16) expresion -> expresion . MAYORIGUAL expresion
+    (17) expresion -> expresion . MENORIGUAL expresion
+    (18) expresion -> expresion . IGUALIGUAL expresion
+
+    ENTONCES        shift and go to state 33
+    MAS             shift and go to state 22
+    MENOS           shift and go to state 23
+    MULT            shift and go to state 24
+    DIV             shift and go to state 25
+    MAYOR           shift and go to state 26
+    MENOR           shift and go to state 27
+    MAYORIGUAL      shift and go to state 28
+    MENORIGUAL      shift and go to state 29
+    IGUALIGUAL      shift and go to state 30
+
+
+state 20
+
+    (9) sentencia -> MIENTRAS expresion . HACER sentencias FIN_MIENTRAS
+    (10) expresion -> expresion . MAS expresion
+    (11) expresion -> expresion . MENOS expresion
+    (12) expresion -> expresion . MULT expresion
+    (13) expresion -> expresion . DIV expresion
+    (14) expresion -> expresion . MAYOR expresion
+    (15) expresion -> expresion . MENOR expresion
+    (16) expresion -> expresion . MAYORIGUAL expresion
+    (17) expresion -> expresion . MENORIGUAL expresion
+    (18) expresion -> expresion . IGUALIGUAL expresion
+
+    HACER           shift and go to state 34
+    MAS             shift and go to state 22
+    MENOS           shift and go to state 23
+    MULT            shift and go to state 24
+    DIV             shift and go to state 25
+    MAYOR           shift and go to state 26
+    MENOR           shift and go to state 27
+    MAYORIGUAL      shift and go to state 28
+    MENORIGUAL      shift and go to state 29
+    IGUALIGUAL      shift and go to state 30
+
+
+state 21
+
+    (5) sentencia -> ID IGUAL expresion .
+    (10) expresion -> expresion . MAS expresion
+    (11) expresion -> expresion . MENOS expresion
+    (12) expresion -> expresion . MULT expresion
+    (13) expresion -> expresion . DIV expresion
+    (14) expresion -> expresion . MAYOR expresion
+    (15) expresion -> expresion . MENOR expresion
+    (16) expresion -> expresion . MAYORIGUAL expresion
+    (17) expresion -> expresion . MENORIGUAL expresion
+    (18) expresion -> expresion . IGUALIGUAL expresion
+
+    FIN             reduce using rule 5 (sentencia -> ID IGUAL expresion .)
+    ID              reduce using rule 5 (sentencia -> ID IGUAL expresion .)
+    ESCRIBIR        reduce using rule 5 (sentencia -> ID IGUAL expresion .)
+    SI              reduce using rule 5 (sentencia -> ID IGUAL expresion .)
+    MIENTRAS        reduce using rule 5 (sentencia -> ID IGUAL expresion .)
+    FIN_SI          reduce using rule 5 (sentencia -> ID IGUAL expresion .)
+    SINO            reduce using rule 5 (sentencia -> ID IGUAL expresion .)
+    FIN_MIENTRAS    reduce using rule 5 (sentencia -> ID IGUAL expresion .)
+    MAS             shift and go to state 22
+    MENOS           shift and go to state 23
+    MULT            shift and go to state 24
+    DIV             shift and go to state 25
+    MAYOR           shift and go to state 26
+    MENOR           shift and go to state 27
+    MAYORIGUAL      shift and go to state 28
+    MENORIGUAL      shift and go to state 29
+    IGUALIGUAL      shift and go to state 30
+
+
+state 22
+
+    (10) expresion -> expresion MAS . expresion
+    (10) expresion -> . expresion MAS expresion
+    (11) expresion -> . expresion MENOS expresion
+    (12) expresion -> . expresion MULT expresion
+    (13) expresion -> . expresion DIV expresion
+    (14) expresion -> . expresion MAYOR expresion
+    (15) expresion -> . expresion MENOR expresion
+    (16) expresion -> . expresion MAYORIGUAL expresion
+    (17) expresion -> . expresion MENORIGUAL expresion
+    (18) expresion -> . expresion IGUALIGUAL expresion
+    (19) expresion -> . MENOS expresion
+    (20) expresion -> . PARENIZQ expresion PARENDER
+    (21) expresion -> . ID
+    (22) expresion -> . NUMERO
+    (23) expresion -> . STRING
+
+    MENOS           shift and go to state 14
+    PARENIZQ        shift and go to state 15
+    ID              shift and go to state 16
+    NUMERO          shift and go to state 17
+    STRING          shift and go to state 18
+
+    expresion                      shift and go to state 35
+
+state 23
+
+    (11) expresion -> expresion MENOS . expresion
+    (10) expresion -> . expresion MAS expresion
+    (11) expresion -> . expresion MENOS expresion
+    (12) expresion -> . expresion MULT expresion
+    (13) expresion -> . expresion DIV expresion
+    (14) expresion -> . expresion MAYOR expresion
+    (15) expresion -> . expresion MENOR expresion
+    (16) expresion -> . expresion MAYORIGUAL expresion
+    (17) expresion -> . expresion MENORIGUAL expresion
+    (18) expresion -> . expresion IGUALIGUAL expresion
+    (19) expresion -> . MENOS expresion
+    (20) expresion -> . PARENIZQ expresion PARENDER
+    (21) expresion -> . ID
+    (22) expresion -> . NUMERO
+    (23) expresion -> . STRING
+
+    MENOS           shift and go to state 14
+    PARENIZQ        shift and go to state 15
+    ID              shift and go to state 16
+    NUMERO          shift and go to state 17
+    STRING          shift and go to state 18
+
+    expresion                      shift and go to state 36
+
+state 24
+
+    (12) expresion -> expresion MULT . expresion
+    (10) expresion -> . expresion MAS expresion
+    (11) expresion -> . expresion MENOS expresion
+    (12) expresion -> . expresion MULT expresion
+    (13) expresion -> . expresion DIV expresion
+    (14) expresion -> . expresion MAYOR expresion
+    (15) expresion -> . expresion MENOR expresion
+    (16) expresion -> . expresion MAYORIGUAL expresion
+    (17) expresion -> . expresion MENORIGUAL expresion
+    (18) expresion -> . expresion IGUALIGUAL expresion
+    (19) expresion -> . MENOS expresion
+    (20) expresion -> . PARENIZQ expresion PARENDER
+    (21) expresion -> . ID
+    (22) expresion -> . NUMERO
+    (23) expresion -> . STRING
+
+    MENOS           shift and go to state 14
+    PARENIZQ        shift and go to state 15
+    ID              shift and go to state 16
+    NUMERO          shift and go to state 17
+    STRING          shift and go to state 18
+
+    expresion                      shift and go to state 37
+
+state 25
+
+    (13) expresion -> expresion DIV . expresion
+    (10) expresion -> . expresion MAS expresion
+    (11) expresion -> . expresion MENOS expresion
+    (12) expresion -> . expresion MULT expresion
+    (13) expresion -> . expresion DIV expresion
+    (14) expresion -> . expresion MAYOR expresion
+    (15) expresion -> . expresion MENOR expresion
+    (16) expresion -> . expresion MAYORIGUAL expresion
+    (17) expresion -> . expresion MENORIGUAL expresion
+    (18) expresion -> . expresion IGUALIGUAL expresion
+    (19) expresion -> . MENOS expresion
+    (20) expresion -> . PARENIZQ expresion PARENDER
+    (21) expresion -> . ID
+    (22) expresion -> . NUMERO
+    (23) expresion -> . STRING
+
+    MENOS           shift and go to state 14
+    PARENIZQ        shift and go to state 15
+    ID              shift and go to state 16
+    NUMERO          shift and go to state 17
+    STRING          shift and go to state 18
+
+    expresion                      shift and go to state 38
+
+state 26
+
+    (14) expresion -> expresion MAYOR . expresion
+    (10) expresion -> . expresion MAS expresion
+    (11) expresion -> . expresion MENOS expresion
+    (12) expresion -> . expresion MULT expresion
+    (13) expresion -> . expresion DIV expresion
+    (14) expresion -> . expresion MAYOR expresion
+    (15) expresion -> . expresion MENOR expresion
+    (16) expresion -> . expresion MAYORIGUAL expresion
+    (17) expresion -> . expresion MENORIGUAL expresion
+    (18) expresion -> . expresion IGUALIGUAL expresion
+    (19) expresion -> . MENOS expresion
+    (20) expresion -> . PARENIZQ expresion PARENDER
+    (21) expresion -> . ID
+    (22) expresion -> . NUMERO
+    (23) expresion -> . STRING
+
+    MENOS           shift and go to state 14
+    PARENIZQ        shift and go to state 15
+    ID              shift and go to state 16
+    NUMERO          shift and go to state 17
+    STRING          shift and go to state 18
+
+    expresion                      shift and go to state 39
+
+state 27
+
+    (15) expresion -> expresion MENOR . expresion
+    (10) expresion -> . expresion MAS expresion
+    (11) expresion -> . expresion MENOS expresion
+    (12) expresion -> . expresion MULT expresion
+    (13) expresion -> . expresion DIV expresion
+    (14) expresion -> . expresion MAYOR expresion
+    (15) expresion -> . expresion MENOR expresion
+    (16) expresion -> . expresion MAYORIGUAL expresion
+    (17) expresion -> . expresion MENORIGUAL expresion
+    (18) expresion -> . expresion IGUALIGUAL expresion
+    (19) expresion -> . MENOS expresion
+    (20) expresion -> . PARENIZQ expresion PARENDER
+    (21) expresion -> . ID
+    (22) expresion -> . NUMERO
+    (23) expresion -> . STRING
+
+    MENOS           shift and go to state 14
+    PARENIZQ        shift and go to state 15
+    ID              shift and go to state 16
+    NUMERO          shift and go to state 17
+    STRING          shift and go to state 18
+
+    expresion                      shift and go to state 40
+
+state 28
+
+    (16) expresion -> expresion MAYORIGUAL . expresion
+    (10) expresion -> . expresion MAS expresion
+    (11) expresion -> . expresion MENOS expresion
+    (12) expresion -> . expresion MULT expresion
+    (13) expresion -> . expresion DIV expresion
+    (14) expresion -> . expresion MAYOR expresion
+    (15) expresion -> . expresion MENOR expresion
+    (16) expresion -> . expresion MAYORIGUAL expresion
+    (17) expresion -> . expresion MENORIGUAL expresion
+    (18) expresion -> . expresion IGUALIGUAL expresion
+    (19) expresion -> . MENOS expresion
+    (20) expresion -> . PARENIZQ expresion PARENDER
+    (21) expresion -> . ID
+    (22) expresion -> . NUMERO
+    (23) expresion -> . STRING
+
+    MENOS           shift and go to state 14
+    PARENIZQ        shift and go to state 15
+    ID              shift and go to state 16
+    NUMERO          shift and go to state 17
+    STRING          shift and go to state 18
+
+    expresion                      shift and go to state 41
+
+state 29
+
+    (17) expresion -> expresion MENORIGUAL . expresion
+    (10) expresion -> . expresion MAS expresion
+    (11) expresion -> . expresion MENOS expresion
+    (12) expresion -> . expresion MULT expresion
+    (13) expresion -> . expresion DIV expresion
+    (14) expresion -> . expresion MAYOR expresion
+    (15) expresion -> . expresion MENOR expresion
+    (16) expresion -> . expresion MAYORIGUAL expresion
+    (17) expresion -> . expresion MENORIGUAL expresion
+    (18) expresion -> . expresion IGUALIGUAL expresion
+    (19) expresion -> . MENOS expresion
+    (20) expresion -> . PARENIZQ expresion PARENDER
+    (21) expresion -> . ID
+    (22) expresion -> . NUMERO
+    (23) expresion -> . STRING
+
+    MENOS           shift and go to state 14
+    PARENIZQ        shift and go to state 15
+    ID              shift and go to state 16
+    NUMERO          shift and go to state 17
+    STRING          shift and go to state 18
+
+    expresion                      shift and go to state 42
+
+state 30
+
+    (18) expresion -> expresion IGUALIGUAL . expresion
+    (10) expresion -> . expresion MAS expresion
+    (11) expresion -> . expresion MENOS expresion
+    (12) expresion -> . expresion MULT expresion
+    (13) expresion -> . expresion DIV expresion
+    (14) expresion -> . expresion MAYOR expresion
+    (15) expresion -> . expresion MENOR expresion
+    (16) expresion -> . expresion MAYORIGUAL expresion
+    (17) expresion -> . expresion MENORIGUAL expresion
+    (18) expresion -> . expresion IGUALIGUAL expresion
+    (19) expresion -> . MENOS expresion
+    (20) expresion -> . PARENIZQ expresion PARENDER
+    (21) expresion -> . ID
+    (22) expresion -> . NUMERO
+    (23) expresion -> . STRING
+
+    MENOS           shift and go to state 14
+    PARENIZQ        shift and go to state 15
+    ID              shift and go to state 16
+    NUMERO          shift and go to state 17
+    STRING          shift and go to state 18
+
+    expresion                      shift and go to state 43
+
+state 31
+
+    (19) expresion -> MENOS expresion .
+    (10) expresion -> expresion . MAS expresion
+    (11) expresion -> expresion . MENOS expresion
+    (12) expresion -> expresion . MULT expresion
+    (13) expresion -> expresion . DIV expresion
+    (14) expresion -> expresion . MAYOR expresion
+    (15) expresion -> expresion . MENOR expresion
+    (16) expresion -> expresion . MAYORIGUAL expresion
+    (17) expresion -> expresion . MENORIGUAL expresion
+    (18) expresion -> expresion . IGUALIGUAL expresion
+
+    MAS             reduce using rule 19 (expresion -> MENOS expresion .)
+    MENOS           reduce using rule 19 (expresion -> MENOS expresion .)
+    MULT            reduce using rule 19 (expresion -> MENOS expresion .)
+    DIV             reduce using rule 19 (expresion -> MENOS expresion .)
+    MAYOR           reduce using rule 19 (expresion -> MENOS expresion .)
+    MENOR           reduce using rule 19 (expresion -> MENOS expresion .)
+    MAYORIGUAL      reduce using rule 19 (expresion -> MENOS expresion .)
+    MENORIGUAL      reduce using rule 19 (expresion -> MENOS expresion .)
+    IGUALIGUAL      reduce using rule 19 (expresion -> MENOS expresion .)
+    FIN             reduce using rule 19 (expresion -> MENOS expresion .)
+    ID              reduce using rule 19 (expresion -> MENOS expresion .)
+    ESCRIBIR        reduce using rule 19 (expresion -> MENOS expresion .)
+    SI              reduce using rule 19 (expresion -> MENOS expresion .)
+    MIENTRAS        reduce using rule 19 (expresion -> MENOS expresion .)
+    FIN_SI          reduce using rule 19 (expresion -> MENOS expresion .)
+    SINO            reduce using rule 19 (expresion -> MENOS expresion .)
+    FIN_MIENTRAS    reduce using rule 19 (expresion -> MENOS expresion .)
+    ENTONCES        reduce using rule 19 (expresion -> MENOS expresion .)
+    HACER           reduce using rule 19 (expresion -> MENOS expresion .)
+    PARENDER        reduce using rule 19 (expresion -> MENOS expresion .)
+
+  ! MAS             [ shift and go to state 22 ]
+  ! MENOS           [ shift and go to state 23 ]
+  ! MULT            [ shift and go to state 24 ]
+  ! DIV             [ shift and go to state 25 ]
+  ! MAYOR           [ shift and go to state 26 ]
+  ! MENOR           [ shift and go to state 27 ]
+  ! MAYORIGUAL      [ shift and go to state 28 ]
+  ! MENORIGUAL      [ shift and go to state 29 ]
+  ! IGUALIGUAL      [ shift and go to state 30 ]
+
+
+state 32
+
+    (20) expresion -> PARENIZQ expresion . PARENDER
+    (10) expresion -> expresion . MAS expresion
+    (11) expresion -> expresion . MENOS expresion
+    (12) expresion -> expresion . MULT expresion
+    (13) expresion -> expresion . DIV expresion
+    (14) expresion -> expresion . MAYOR expresion
+    (15) expresion -> expresion . MENOR expresion
+    (16) expresion -> expresion . MAYORIGUAL expresion
+    (17) expresion -> expresion . MENORIGUAL expresion
+    (18) expresion -> expresion . IGUALIGUAL expresion
+
+    PARENDER        shift and go to state 44
+    MAS             shift and go to state 22
+    MENOS           shift and go to state 23
+    MULT            shift and go to state 24
+    DIV             shift and go to state 25
+    MAYOR           shift and go to state 26
+    MENOR           shift and go to state 27
+    MAYORIGUAL      shift and go to state 28
+    MENORIGUAL      shift and go to state 29
+    IGUALIGUAL      shift and go to state 30
+
+
+state 33
+
+    (7) sentencia -> SI expresion ENTONCES . sentencias FIN_SI
+    (8) sentencia -> SI expresion ENTONCES . sentencias SINO sentencias FIN_SI
+    (3) sentencias -> . sentencias sentencia
+    (4) sentencias -> . sentencia
+    (5) sentencia -> . ID IGUAL expresion
+    (6) sentencia -> . ESCRIBIR expresion
+    (7) sentencia -> . SI expresion ENTONCES sentencias FIN_SI
+    (8) sentencia -> . SI expresion ENTONCES sentencias SINO sentencias FIN_SI
+    (9) sentencia -> . MIENTRAS expresion HACER sentencias FIN_MIENTRAS
+
+    ID              shift and go to state 6
+    ESCRIBIR        shift and go to state 7
+    SI              shift and go to state 8
+    MIENTRAS        shift and go to state 9
+
+    sentencias                     shift and go to state 45
+    sentencia                      shift and go to state 5
+
+state 34
+
+    (9) sentencia -> MIENTRAS expresion HACER . sentencias FIN_MIENTRAS
+    (3) sentencias -> . sentencias sentencia
+    (4) sentencias -> . sentencia
+    (5) sentencia -> . ID IGUAL expresion
+    (6) sentencia -> . ESCRIBIR expresion
+    (7) sentencia -> . SI expresion ENTONCES sentencias FIN_SI
+    (8) sentencia -> . SI expresion ENTONCES sentencias SINO sentencias FIN_SI
+    (9) sentencia -> . MIENTRAS expresion HACER sentencias FIN_MIENTRAS
+
+    ID              shift and go to state 6
+    ESCRIBIR        shift and go to state 7
+    SI              shift and go to state 8
+    MIENTRAS        shift and go to state 9
+
+    sentencias                     shift and go to state 46
+    sentencia                      shift and go to state 5
+
+state 35
+
+    (10) expresion -> expresion MAS expresion .
+    (10) expresion -> expresion . MAS expresion
+    (11) expresion -> expresion . MENOS expresion
+    (12) expresion -> expresion . MULT expresion
+    (13) expresion -> expresion . DIV expresion
+    (14) expresion -> expresion . MAYOR expresion
+    (15) expresion -> expresion . MENOR expresion
+    (16) expresion -> expresion . MAYORIGUAL expresion
+    (17) expresion -> expresion . MENORIGUAL expresion
+    (18) expresion -> expresion . IGUALIGUAL expresion
+
+    MAS             reduce using rule 10 (expresion -> expresion MAS expresion .)
+    MENOS           reduce using rule 10 (expresion -> expresion MAS expresion .)
+    MAYOR           reduce using rule 10 (expresion -> expresion MAS expresion .)
+    MENOR           reduce using rule 10 (expresion -> expresion MAS expresion .)
+    MAYORIGUAL      reduce using rule 10 (expresion -> expresion MAS expresion .)
+    MENORIGUAL      reduce using rule 10 (expresion -> expresion MAS expresion .)
+    IGUALIGUAL      reduce using rule 10 (expresion -> expresion MAS expresion .)
+    FIN             reduce using rule 10 (expresion -> expresion MAS expresion .)
+    ID              reduce using rule 10 (expresion -> expresion MAS expresion .)
+    ESCRIBIR        reduce using rule 10 (expresion -> expresion MAS expresion .)
+    SI              reduce using rule 10 (expresion -> expresion MAS expresion .)
+    MIENTRAS        reduce using rule 10 (expresion -> expresion MAS expresion .)
+    FIN_SI          reduce using rule 10 (expresion -> expresion MAS expresion .)
+    SINO            reduce using rule 10 (expresion -> expresion MAS expresion .)
+    FIN_MIENTRAS    reduce using rule 10 (expresion -> expresion MAS expresion .)
+    ENTONCES        reduce using rule 10 (expresion -> expresion MAS expresion .)
+    HACER           reduce using rule 10 (expresion -> expresion MAS expresion .)
+    PARENDER        reduce using rule 10 (expresion -> expresion MAS expresion .)
+    MULT            shift and go to state 24
+    DIV             shift and go to state 25
+
+  ! MULT            [ reduce using rule 10 (expresion -> expresion MAS expresion .) ]
+  ! DIV             [ reduce using rule 10 (expresion -> expresion MAS expresion .) ]
+  ! MAS             [ shift and go to state 22 ]
+  ! MENOS           [ shift and go to state 23 ]
+  ! MAYOR           [ shift and go to state 26 ]
+  ! MENOR           [ shift and go to state 27 ]
+  ! MAYORIGUAL      [ shift and go to state 28 ]
+  ! MENORIGUAL      [ shift and go to state 29 ]
+  ! IGUALIGUAL      [ shift and go to state 30 ]
+
+
+state 36
+
+    (11) expresion -> expresion MENOS expresion .
+    (10) expresion -> expresion . MAS expresion
+    (11) expresion -> expresion . MENOS expresion
+    (12) expresion -> expresion . MULT expresion
+    (13) expresion -> expresion . DIV expresion
+    (14) expresion -> expresion . MAYOR expresion
+    (15) expresion -> expresion . MENOR expresion
+    (16) expresion -> expresion . MAYORIGUAL expresion
+    (17) expresion -> expresion . MENORIGUAL expresion
+    (18) expresion -> expresion . IGUALIGUAL expresion
+
+    MAS             reduce using rule 11 (expresion -> expresion MENOS expresion .)
+    MENOS           reduce using rule 11 (expresion -> expresion MENOS expresion .)
+    MAYOR           reduce using rule 11 (expresion -> expresion MENOS expresion .)
+    MENOR           reduce using rule 11 (expresion -> expresion MENOS expresion .)
+    MAYORIGUAL      reduce using rule 11 (expresion -> expresion MENOS expresion .)
+    MENORIGUAL      reduce using rule 11 (expresion -> expresion MENOS expresion .)
+    IGUALIGUAL      reduce using rule 11 (expresion -> expresion MENOS expresion .)
+    FIN             reduce using rule 11 (expresion -> expresion MENOS expresion .)
+    ID              reduce using rule 11 (expresion -> expresion MENOS expresion .)
+    ESCRIBIR        reduce using rule 11 (expresion -> expresion MENOS expresion .)
+    SI              reduce using rule 11 (expresion -> expresion MENOS expresion .)
+    MIENTRAS        reduce using rule 11 (expresion -> expresion MENOS expresion .)
+    FIN_SI          reduce using rule 11 (expresion -> expresion MENOS expresion .)
+    SINO            reduce using rule 11 (expresion -> expresion MENOS expresion .)
+    FIN_MIENTRAS    reduce using rule 11 (expresion -> expresion MENOS expresion .)
+    ENTONCES        reduce using rule 11 (expresion -> expresion MENOS expresion .)
+    HACER           reduce using rule 11 (expresion -> expresion MENOS expresion .)
+    PARENDER        reduce using rule 11 (expresion -> expresion MENOS expresion .)
+    MULT            shift and go to state 24
+    DIV             shift and go to state 25
+
+  ! MULT            [ reduce using rule 11 (expresion -> expresion MENOS expresion .) ]
+  ! DIV             [ reduce using rule 11 (expresion -> expresion MENOS expresion .) ]
+  ! MAS             [ shift and go to state 22 ]
+  ! MENOS           [ shift and go to state 23 ]
+  ! MAYOR           [ shift and go to state 26 ]
+  ! MENOR           [ shift and go to state 27 ]
+  ! MAYORIGUAL      [ shift and go to state 28 ]
+  ! MENORIGUAL      [ shift and go to state 29 ]
+  ! IGUALIGUAL      [ shift and go to state 30 ]
+
+
+state 37
+
+    (12) expresion -> expresion MULT expresion .
+    (10) expresion -> expresion . MAS expresion
+    (11) expresion -> expresion . MENOS expresion
+    (12) expresion -> expresion . MULT expresion
+    (13) expresion -> expresion . DIV expresion
+    (14) expresion -> expresion . MAYOR expresion
+    (15) expresion -> expresion . MENOR expresion
+    (16) expresion -> expresion . MAYORIGUAL expresion
+    (17) expresion -> expresion . MENORIGUAL expresion
+    (18) expresion -> expresion . IGUALIGUAL expresion
+
+    MAS             reduce using rule 12 (expresion -> expresion MULT expresion .)
+    MENOS           reduce using rule 12 (expresion -> expresion MULT expresion .)
+    MULT            reduce using rule 12 (expresion -> expresion MULT expresion .)
+    DIV             reduce using rule 12 (expresion -> expresion MULT expresion .)
+    MAYOR           reduce using rule 12 (expresion -> expresion MULT expresion .)
+    MENOR           reduce using rule 12 (expresion -> expresion MULT expresion .)
+    MAYORIGUAL      reduce using rule 12 (expresion -> expresion MULT expresion .)
+    MENORIGUAL      reduce using rule 12 (expresion -> expresion MULT expresion .)
+    IGUALIGUAL      reduce using rule 12 (expresion -> expresion MULT expresion .)
+    FIN             reduce using rule 12 (expresion -> expresion MULT expresion .)
+    ID              reduce using rule 12 (expresion -> expresion MULT expresion .)
+    ESCRIBIR        reduce using rule 12 (expresion -> expresion MULT expresion .)
+    SI              reduce using rule 12 (expresion -> expresion MULT expresion .)
+    MIENTRAS        reduce using rule 12 (expresion -> expresion MULT expresion .)
+    FIN_SI          reduce using rule 12 (expresion -> expresion MULT expresion .)
+    SINO            reduce using rule 12 (expresion -> expresion MULT expresion .)
+    FIN_MIENTRAS    reduce using rule 12 (expresion -> expresion MULT expresion .)
+    ENTONCES        reduce using rule 12 (expresion -> expresion MULT expresion .)
+    HACER           reduce using rule 12 (expresion -> expresion MULT expresion .)
+    PARENDER        reduce using rule 12 (expresion -> expresion MULT expresion .)
+
+  ! MAS             [ shift and go to state 22 ]
+  ! MENOS           [ shift and go to state 23 ]
+  ! MULT            [ shift and go to state 24 ]
+  ! DIV             [ shift and go to state 25 ]
+  ! MAYOR           [ shift and go to state 26 ]
+  ! MENOR           [ shift and go to state 27 ]
+  ! MAYORIGUAL      [ shift and go to state 28 ]
+  ! MENORIGUAL      [ shift and go to state 29 ]
+  ! IGUALIGUAL      [ shift and go to state 30 ]
+
+
+state 38
+
+    (13) expresion -> expresion DIV expresion .
+    (10) expresion -> expresion . MAS expresion
+    (11) expresion -> expresion . MENOS expresion
+    (12) expresion -> expresion . MULT expresion
+    (13) expresion -> expresion . DIV expresion
+    (14) expresion -> expresion . MAYOR expresion
+    (15) expresion -> expresion . MENOR expresion
+    (16) expresion -> expresion . MAYORIGUAL expresion
+    (17) expresion -> expresion . MENORIGUAL expresion
+    (18) expresion -> expresion . IGUALIGUAL expresion
+
+    MAS             reduce using rule 13 (expresion -> expresion DIV expresion .)
+    MENOS           reduce using rule 13 (expresion -> expresion DIV expresion .)
+    MULT            reduce using rule 13 (expresion -> expresion DIV expresion .)
+    DIV             reduce using rule 13 (expresion -> expresion DIV expresion .)
+    MAYOR           reduce using rule 13 (expresion -> expresion DIV expresion .)
+    MENOR           reduce using rule 13 (expresion -> expresion DIV expresion .)
+    MAYORIGUAL      reduce using rule 13 (expresion -> expresion DIV expresion .)
+    MENORIGUAL      reduce using rule 13 (expresion -> expresion DIV expresion .)
+    IGUALIGUAL      reduce using rule 13 (expresion -> expresion DIV expresion .)
+    FIN             reduce using rule 13 (expresion -> expresion DIV expresion .)
+    ID              reduce using rule 13 (expresion -> expresion DIV expresion .)
+    ESCRIBIR        reduce using rule 13 (expresion -> expresion DIV expresion .)
+    SI              reduce using rule 13 (expresion -> expresion DIV expresion .)
+    MIENTRAS        reduce using rule 13 (expresion -> expresion DIV expresion .)
+    FIN_SI          reduce using rule 13 (expresion -> expresion DIV expresion .)
+    SINO            reduce using rule 13 (expresion -> expresion DIV expresion .)
+    FIN_MIENTRAS    reduce using rule 13 (expresion -> expresion DIV expresion .)
+    ENTONCES        reduce using rule 13 (expresion -> expresion DIV expresion .)
+    HACER           reduce using rule 13 (expresion -> expresion DIV expresion .)
+    PARENDER        reduce using rule 13 (expresion -> expresion DIV expresion .)
+
+  ! MAS             [ shift and go to state 22 ]
+  ! MENOS           [ shift and go to state 23 ]
+  ! MULT            [ shift and go to state 24 ]
+  ! DIV             [ shift and go to state 25 ]
+  ! MAYOR           [ shift and go to state 26 ]
+  ! MENOR           [ shift and go to state 27 ]
+  ! MAYORIGUAL      [ shift and go to state 28 ]
+  ! MENORIGUAL      [ shift and go to state 29 ]
+  ! IGUALIGUAL      [ shift and go to state 30 ]
+
+
+state 39
+
+    (14) expresion -> expresion MAYOR expresion .
+    (10) expresion -> expresion . MAS expresion
+    (11) expresion -> expresion . MENOS expresion
+    (12) expresion -> expresion . MULT expresion
+    (13) expresion -> expresion . DIV expresion
+    (14) expresion -> expresion . MAYOR expresion
+    (15) expresion -> expresion . MENOR expresion
+    (16) expresion -> expresion . MAYORIGUAL expresion
+    (17) expresion -> expresion . MENORIGUAL expresion
+    (18) expresion -> expresion . IGUALIGUAL expresion
+
+    MAYOR           reduce using rule 14 (expresion -> expresion MAYOR expresion .)
+    MENOR           reduce using rule 14 (expresion -> expresion MAYOR expresion .)
+    MAYORIGUAL      reduce using rule 14 (expresion -> expresion MAYOR expresion .)
+    MENORIGUAL      reduce using rule 14 (expresion -> expresion MAYOR expresion .)
+    IGUALIGUAL      reduce using rule 14 (expresion -> expresion MAYOR expresion .)
+    FIN             reduce using rule 14 (expresion -> expresion MAYOR expresion .)
+    ID              reduce using rule 14 (expresion -> expresion MAYOR expresion .)
+    ESCRIBIR        reduce using rule 14 (expresion -> expresion MAYOR expresion .)
+    SI              reduce using rule 14 (expresion -> expresion MAYOR expresion .)
+    MIENTRAS        reduce using rule 14 (expresion -> expresion MAYOR expresion .)
+    FIN_SI          reduce using rule 14 (expresion -> expresion MAYOR expresion .)
+    SINO            reduce using rule 14 (expresion -> expresion MAYOR expresion .)
+    FIN_MIENTRAS    reduce using rule 14 (expresion -> expresion MAYOR expresion .)
+    ENTONCES        reduce using rule 14 (expresion -> expresion MAYOR expresion .)
+    HACER           reduce using rule 14 (expresion -> expresion MAYOR expresion .)
+    PARENDER        reduce using rule 14 (expresion -> expresion MAYOR expresion .)
+    MAS             shift and go to state 22
+    MENOS           shift and go to state 23
+    MULT            shift and go to state 24
+    DIV             shift and go to state 25
+
+  ! MAS             [ reduce using rule 14 (expresion -> expresion MAYOR expresion .) ]
+  ! MENOS           [ reduce using rule 14 (expresion -> expresion MAYOR expresion .) ]
+  ! MULT            [ reduce using rule 14 (expresion -> expresion MAYOR expresion .) ]
+  ! DIV             [ reduce using rule 14 (expresion -> expresion MAYOR expresion .) ]
+  ! MAYOR           [ shift and go to state 26 ]
+  ! MENOR           [ shift and go to state 27 ]
+  ! MAYORIGUAL      [ shift and go to state 28 ]
+  ! MENORIGUAL      [ shift and go to state 29 ]
+  ! IGUALIGUAL      [ shift and go to state 30 ]
+
+
+state 40
+
+    (15) expresion -> expresion MENOR expresion .
+    (10) expresion -> expresion . MAS expresion
+    (11) expresion -> expresion . MENOS expresion
+    (12) expresion -> expresion . MULT expresion
+    (13) expresion -> expresion . DIV expresion
+    (14) expresion -> expresion . MAYOR expresion
+    (15) expresion -> expresion . MENOR expresion
+    (16) expresion -> expresion . MAYORIGUAL expresion
+    (17) expresion -> expresion . MENORIGUAL expresion
+    (18) expresion -> expresion . IGUALIGUAL expresion
+
+    MAYOR           reduce using rule 15 (expresion -> expresion MENOR expresion .)
+    MENOR           reduce using rule 15 (expresion -> expresion MENOR expresion .)
+    MAYORIGUAL      reduce using rule 15 (expresion -> expresion MENOR expresion .)
+    MENORIGUAL      reduce using rule 15 (expresion -> expresion MENOR expresion .)
+    IGUALIGUAL      reduce using rule 15 (expresion -> expresion MENOR expresion .)
+    FIN             reduce using rule 15 (expresion -> expresion MENOR expresion .)
+    ID              reduce using rule 15 (expresion -> expresion MENOR expresion .)
+    ESCRIBIR        reduce using rule 15 (expresion -> expresion MENOR expresion .)
+    SI              reduce using rule 15 (expresion -> expresion MENOR expresion .)
+    MIENTRAS        reduce using rule 15 (expresion -> expresion MENOR expresion .)
+    FIN_SI          reduce using rule 15 (expresion -> expresion MENOR expresion .)
+    SINO            reduce using rule 15 (expresion -> expresion MENOR expresion .)
+    FIN_MIENTRAS    reduce using rule 15 (expresion -> expresion MENOR expresion .)
+    ENTONCES        reduce using rule 15 (expresion -> expresion MENOR expresion .)
+    HACER           reduce using rule 15 (expresion -> expresion MENOR expresion .)
+    PARENDER        reduce using rule 15 (expresion -> expresion MENOR expresion .)
+    MAS             shift and go to state 22
+    MENOS           shift and go to state 23
+    MULT            shift and go to state 24
+    DIV             shift and go to state 25
+
+  ! MAS             [ reduce using rule 15 (expresion -> expresion MENOR expresion .) ]
+  ! MENOS           [ reduce using rule 15 (expresion -> expresion MENOR expresion .) ]
+  ! MULT            [ reduce using rule 15 (expresion -> expresion MENOR expresion .) ]
+  ! DIV             [ reduce using rule 15 (expresion -> expresion MENOR expresion .) ]
+  ! MAYOR           [ shift and go to state 26 ]
+  ! MENOR           [ shift and go to state 27 ]
+  ! MAYORIGUAL      [ shift and go to state 28 ]
+  ! MENORIGUAL      [ shift and go to state 29 ]
+  ! IGUALIGUAL      [ shift and go to state 30 ]
+
+
+state 41
+
+    (16) expresion -> expresion MAYORIGUAL expresion .
+    (10) expresion -> expresion . MAS expresion
+    (11) expresion -> expresion . MENOS expresion
+    (12) expresion -> expresion . MULT expresion
+    (13) expresion -> expresion . DIV expresion
+    (14) expresion -> expresion . MAYOR expresion
+    (15) expresion -> expresion . MENOR expresion
+    (16) expresion -> expresion . MAYORIGUAL expresion
+    (17) expresion -> expresion . MENORIGUAL expresion
+    (18) expresion -> expresion . IGUALIGUAL expresion
+
+    MAYOR           reduce using rule 16 (expresion -> expresion MAYORIGUAL expresion .)
+    MENOR           reduce using rule 16 (expresion -> expresion MAYORIGUAL expresion .)
+    MAYORIGUAL      reduce using rule 16 (expresion -> expresion MAYORIGUAL expresion .)
+    MENORIGUAL      reduce using rule 16 (expresion -> expresion MAYORIGUAL expresion .)
+    IGUALIGUAL      reduce using rule 16 (expresion -> expresion MAYORIGUAL expresion .)
+    FIN             reduce using rule 16 (expresion -> expresion MAYORIGUAL expresion .)
+    ID              reduce using rule 16 (expresion -> expresion MAYORIGUAL expresion .)
+    ESCRIBIR        reduce using rule 16 (expresion -> expresion MAYORIGUAL expresion .)
+    SI              reduce using rule 16 (expresion -> expresion MAYORIGUAL expresion .)
+    MIENTRAS        reduce using rule 16 (expresion -> expresion MAYORIGUAL expresion .)
+    FIN_SI          reduce using rule 16 (expresion -> expresion MAYORIGUAL expresion .)
+    SINO            reduce using rule 16 (expresion -> expresion MAYORIGUAL expresion .)
+    FIN_MIENTRAS    reduce using rule 16 (expresion -> expresion MAYORIGUAL expresion .)
+    ENTONCES        reduce using rule 16 (expresion -> expresion MAYORIGUAL expresion .)
+    HACER           reduce using rule 16 (expresion -> expresion MAYORIGUAL expresion .)
+    PARENDER        reduce using rule 16 (expresion -> expresion MAYORIGUAL expresion .)
+    MAS             shift and go to state 22
+    MENOS           shift and go to state 23
+    MULT            shift and go to state 24
+    DIV             shift and go to state 25
+
+  ! MAS             [ reduce using rule 16 (expresion -> expresion MAYORIGUAL expresion .) ]
+  ! MENOS           [ reduce using rule 16 (expresion -> expresion MAYORIGUAL expresion .) ]
+  ! MULT            [ reduce using rule 16 (expresion -> expresion MAYORIGUAL expresion .) ]
+  ! DIV             [ reduce using rule 16 (expresion -> expresion MAYORIGUAL expresion .) ]
+  ! MAYOR           [ shift and go to state 26 ]
+  ! MENOR           [ shift and go to state 27 ]
+  ! MAYORIGUAL      [ shift and go to state 28 ]
+  ! MENORIGUAL      [ shift and go to state 29 ]
+  ! IGUALIGUAL      [ shift and go to state 30 ]
+
+
+state 42
+
+    (17) expresion -> expresion MENORIGUAL expresion .
+    (10) expresion -> expresion . MAS expresion
+    (11) expresion -> expresion . MENOS expresion
+    (12) expresion -> expresion . MULT expresion
+    (13) expresion -> expresion . DIV expresion
+    (14) expresion -> expresion . MAYOR expresion
+    (15) expresion -> expresion . MENOR expresion
+    (16) expresion -> expresion . MAYORIGUAL expresion
+    (17) expresion -> expresion . MENORIGUAL expresion
+    (18) expresion -> expresion . IGUALIGUAL expresion
+
+    MAYOR           reduce using rule 17 (expresion -> expresion MENORIGUAL expresion .)
+    MENOR           reduce using rule 17 (expresion -> expresion MENORIGUAL expresion .)
+    MAYORIGUAL      reduce using rule 17 (expresion -> expresion MENORIGUAL expresion .)
+    MENORIGUAL      reduce using rule 17 (expresion -> expresion MENORIGUAL expresion .)
+    IGUALIGUAL      reduce using rule 17 (expresion -> expresion MENORIGUAL expresion .)
+    FIN             reduce using rule 17 (expresion -> expresion MENORIGUAL expresion .)
+    ID              reduce using rule 17 (expresion -> expresion MENORIGUAL expresion .)
+    ESCRIBIR        reduce using rule 17 (expresion -> expresion MENORIGUAL expresion .)
+    SI              reduce using rule 17 (expresion -> expresion MENORIGUAL expresion .)
+    MIENTRAS        reduce using rule 17 (expresion -> expresion MENORIGUAL expresion .)
+    FIN_SI          reduce using rule 17 (expresion -> expresion MENORIGUAL expresion .)
+    SINO            reduce using rule 17 (expresion -> expresion MENORIGUAL expresion .)
+    FIN_MIENTRAS    reduce using rule 17 (expresion -> expresion MENORIGUAL expresion .)
+    ENTONCES        reduce using rule 17 (expresion -> expresion MENORIGUAL expresion .)
+    HACER           reduce using rule 17 (expresion -> expresion MENORIGUAL expresion .)
+    PARENDER        reduce using rule 17 (expresion -> expresion MENORIGUAL expresion .)
+    MAS             shift and go to state 22
+    MENOS           shift and go to state 23
+    MULT            shift and go to state 24
+    DIV             shift and go to state 25
+
+  ! MAS             [ reduce using rule 17 (expresion -> expresion MENORIGUAL expresion .) ]
+  ! MENOS           [ reduce using rule 17 (expresion -> expresion MENORIGUAL expresion .) ]
+  ! MULT            [ reduce using rule 17 (expresion -> expresion MENORIGUAL expresion .) ]
+  ! DIV             [ reduce using rule 17 (expresion -> expresion MENORIGUAL expresion .) ]
+  ! MAYOR           [ shift and go to state 26 ]
+  ! MENOR           [ shift and go to state 27 ]
+  ! MAYORIGUAL      [ shift and go to state 28 ]
+  ! MENORIGUAL      [ shift and go to state 29 ]
+  ! IGUALIGUAL      [ shift and go to state 30 ]
+
+
+state 43
+
+    (18) expresion -> expresion IGUALIGUAL expresion .
+    (10) expresion -> expresion . MAS expresion
+    (11) expresion -> expresion . MENOS expresion
+    (12) expresion -> expresion . MULT expresion
+    (13) expresion -> expresion . DIV expresion
+    (14) expresion -> expresion . MAYOR expresion
+    (15) expresion -> expresion . MENOR expresion
+    (16) expresion -> expresion . MAYORIGUAL expresion
+    (17) expresion -> expresion . MENORIGUAL expresion
+    (18) expresion -> expresion . IGUALIGUAL expresion
+
+    MAYOR           reduce using rule 18 (expresion -> expresion IGUALIGUAL expresion .)
+    MENOR           reduce using rule 18 (expresion -> expresion IGUALIGUAL expresion .)
+    MAYORIGUAL      reduce using rule 18 (expresion -> expresion IGUALIGUAL expresion .)
+    MENORIGUAL      reduce using rule 18 (expresion -> expresion IGUALIGUAL expresion .)
+    IGUALIGUAL      reduce using rule 18 (expresion -> expresion IGUALIGUAL expresion .)
+    FIN             reduce using rule 18 (expresion -> expresion IGUALIGUAL expresion .)
+    ID              reduce using rule 18 (expresion -> expresion IGUALIGUAL expresion .)
+    ESCRIBIR        reduce using rule 18 (expresion -> expresion IGUALIGUAL expresion .)
+    SI              reduce using rule 18 (expresion -> expresion IGUALIGUAL expresion .)
+    MIENTRAS        reduce using rule 18 (expresion -> expresion IGUALIGUAL expresion .)
+    FIN_SI          reduce using rule 18 (expresion -> expresion IGUALIGUAL expresion .)
+    SINO            reduce using rule 18 (expresion -> expresion IGUALIGUAL expresion .)
+    FIN_MIENTRAS    reduce using rule 18 (expresion -> expresion IGUALIGUAL expresion .)
+    ENTONCES        reduce using rule 18 (expresion -> expresion IGUALIGUAL expresion .)
+    HACER           reduce using rule 18 (expresion -> expresion IGUALIGUAL expresion .)
+    PARENDER        reduce using rule 18 (expresion -> expresion IGUALIGUAL expresion .)
+    MAS             shift and go to state 22
+    MENOS           shift and go to state 23
+    MULT            shift and go to state 24
+    DIV             shift and go to state 25
+
+  ! MAS             [ reduce using rule 18 (expresion -> expresion IGUALIGUAL expresion .) ]
+  ! MENOS           [ reduce using rule 18 (expresion -> expresion IGUALIGUAL expresion .) ]
+  ! MULT            [ reduce using rule 18 (expresion -> expresion IGUALIGUAL expresion .) ]
+  ! DIV             [ reduce using rule 18 (expresion -> expresion IGUALIGUAL expresion .) ]
+  ! MAYOR           [ shift and go to state 26 ]
+  ! MENOR           [ shift and go to state 27 ]
+  ! MAYORIGUAL      [ shift and go to state 28 ]
+  ! MENORIGUAL      [ shift and go to state 29 ]
+  ! IGUALIGUAL      [ shift and go to state 30 ]
+
+
+state 44
+
+    (20) expresion -> PARENIZQ expresion PARENDER .
+
+    MAS             reduce using rule 20 (expresion -> PARENIZQ expresion PARENDER .)
+    MENOS           reduce using rule 20 (expresion -> PARENIZQ expresion PARENDER .)
+    MULT            reduce using rule 20 (expresion -> PARENIZQ expresion PARENDER .)
+    DIV             reduce using rule 20 (expresion -> PARENIZQ expresion PARENDER .)
+    MAYOR           reduce using rule 20 (expresion -> PARENIZQ expresion PARENDER .)
+    MENOR           reduce using rule 20 (expresion -> PARENIZQ expresion PARENDER .)
+    MAYORIGUAL      reduce using rule 20 (expresion -> PARENIZQ expresion PARENDER .)
+    MENORIGUAL      reduce using rule 20 (expresion -> PARENIZQ expresion PARENDER .)
+    IGUALIGUAL      reduce using rule 20 (expresion -> PARENIZQ expresion PARENDER .)
+    FIN             reduce using rule 20 (expresion -> PARENIZQ expresion PARENDER .)
+    ID              reduce using rule 20 (expresion -> PARENIZQ expresion PARENDER .)
+    ESCRIBIR        reduce using rule 20 (expresion -> PARENIZQ expresion PARENDER .)
+    SI              reduce using rule 20 (expresion -> PARENIZQ expresion PARENDER .)
+    MIENTRAS        reduce using rule 20 (expresion -> PARENIZQ expresion PARENDER .)
+    FIN_SI          reduce using rule 20 (expresion -> PARENIZQ expresion PARENDER .)
+    SINO            reduce using rule 20 (expresion -> PARENIZQ expresion PARENDER .)
+    FIN_MIENTRAS    reduce using rule 20 (expresion -> PARENIZQ expresion PARENDER .)
+    ENTONCES        reduce using rule 20 (expresion -> PARENIZQ expresion PARENDER .)
+    HACER           reduce using rule 20 (expresion -> PARENIZQ expresion PARENDER .)
+    PARENDER        reduce using rule 20 (expresion -> PARENIZQ expresion PARENDER .)
+
+
+state 45
+
+    (7) sentencia -> SI expresion ENTONCES sentencias . FIN_SI
+    (8) sentencia -> SI expresion ENTONCES sentencias . SINO sentencias FIN_SI
+    (3) sentencias -> sentencias . sentencia
+    (5) sentencia -> . ID IGUAL expresion
+    (6) sentencia -> . ESCRIBIR expresion
+    (7) sentencia -> . SI expresion ENTONCES sentencias FIN_SI
+    (8) sentencia -> . SI expresion ENTONCES sentencias SINO sentencias FIN_SI
+    (9) sentencia -> . MIENTRAS expresion HACER sentencias FIN_MIENTRAS
+
+    FIN_SI          shift and go to state 47
+    SINO            shift and go to state 48
+    ID              shift and go to state 6
+    ESCRIBIR        shift and go to state 7
+    SI              shift and go to state 8
+    MIENTRAS        shift and go to state 9
+
+    sentencia                      shift and go to state 11
+
+state 46
+
+    (9) sentencia -> MIENTRAS expresion HACER sentencias . FIN_MIENTRAS
+    (3) sentencias -> sentencias . sentencia
+    (5) sentencia -> . ID IGUAL expresion
+    (6) sentencia -> . ESCRIBIR expresion
+    (7) sentencia -> . SI expresion ENTONCES sentencias FIN_SI
+    (8) sentencia -> . SI expresion ENTONCES sentencias SINO sentencias FIN_SI
+    (9) sentencia -> . MIENTRAS expresion HACER sentencias FIN_MIENTRAS
+
+    FIN_MIENTRAS    shift and go to state 49
+    ID              shift and go to state 6
+    ESCRIBIR        shift and go to state 7
+    SI              shift and go to state 8
+    MIENTRAS        shift and go to state 9
+
+    sentencia                      shift and go to state 11
+
+state 47
+
+    (7) sentencia -> SI expresion ENTONCES sentencias FIN_SI .
+
+    FIN             reduce using rule 7 (sentencia -> SI expresion ENTONCES sentencias FIN_SI .)
+    ID              reduce using rule 7 (sentencia -> SI expresion ENTONCES sentencias FIN_SI .)
+    ESCRIBIR        reduce using rule 7 (sentencia -> SI expresion ENTONCES sentencias FIN_SI .)
+    SI              reduce using rule 7 (sentencia -> SI expresion ENTONCES sentencias FIN_SI .)
+    MIENTRAS        reduce using rule 7 (sentencia -> SI expresion ENTONCES sentencias FIN_SI .)
+    FIN_SI          reduce using rule 7 (sentencia -> SI expresion ENTONCES sentencias FIN_SI .)
+    SINO            reduce using rule 7 (sentencia -> SI expresion ENTONCES sentencias FIN_SI .)
+    FIN_MIENTRAS    reduce using rule 7 (sentencia -> SI expresion ENTONCES sentencias FIN_SI .)
+
+
+state 48
+
+    (8) sentencia -> SI expresion ENTONCES sentencias SINO . sentencias FIN_SI
+    (3) sentencias -> . sentencias sentencia
+    (4) sentencias -> . sentencia
+    (5) sentencia -> . ID IGUAL expresion
+    (6) sentencia -> . ESCRIBIR expresion
+    (7) sentencia -> . SI expresion ENTONCES sentencias FIN_SI
+    (8) sentencia -> . SI expresion ENTONCES sentencias SINO sentencias FIN_SI
+    (9) sentencia -> . MIENTRAS expresion HACER sentencias FIN_MIENTRAS
+
+    ID              shift and go to state 6
+    ESCRIBIR        shift and go to state 7
+    SI              shift and go to state 8
+    MIENTRAS        shift and go to state 9
+
+    sentencias                     shift and go to state 50
+    sentencia                      shift and go to state 5
+
+state 49
+
+    (9) sentencia -> MIENTRAS expresion HACER sentencias FIN_MIENTRAS .
+
+    FIN             reduce using rule 9 (sentencia -> MIENTRAS expresion HACER sentencias FIN_MIENTRAS .)
+    ID              reduce using rule 9 (sentencia -> MIENTRAS expresion HACER sentencias FIN_MIENTRAS .)
+    ESCRIBIR        reduce using rule 9 (sentencia -> MIENTRAS expresion HACER sentencias FIN_MIENTRAS .)
+    SI              reduce using rule 9 (sentencia -> MIENTRAS expresion HACER sentencias FIN_MIENTRAS .)
+    MIENTRAS        reduce using rule 9 (sentencia -> MIENTRAS expresion HACER sentencias FIN_MIENTRAS .)
+    FIN_SI          reduce using rule 9 (sentencia -> MIENTRAS expresion HACER sentencias FIN_MIENTRAS .)
+    SINO            reduce using rule 9 (sentencia -> MIENTRAS expresion HACER sentencias FIN_MIENTRAS .)
+    FIN_MIENTRAS    reduce using rule 9 (sentencia -> MIENTRAS expresion HACER sentencias FIN_MIENTRAS .)
+
+
+state 50
+
+    (8) sentencia -> SI expresion ENTONCES sentencias SINO sentencias . FIN_SI
+    (3) sentencias -> sentencias . sentencia
+    (5) sentencia -> . ID IGUAL expresion
+    (6) sentencia -> . ESCRIBIR expresion
+    (7) sentencia -> . SI expresion ENTONCES sentencias FIN_SI
+    (8) sentencia -> . SI expresion ENTONCES sentencias SINO sentencias FIN_SI
+    (9) sentencia -> . MIENTRAS expresion HACER sentencias FIN_MIENTRAS
+
+    FIN_SI          shift and go to state 51
+    ID              shift and go to state 6
+    ESCRIBIR        shift and go to state 7
+    SI              shift and go to state 8
+    MIENTRAS        shift and go to state 9
+
+    sentencia                      shift and go to state 11
+
+state 51
+
+    (8) sentencia -> SI expresion ENTONCES sentencias SINO sentencias FIN_SI .
+
+    FIN             reduce using rule 8 (sentencia -> SI expresion ENTONCES sentencias SINO sentencias FIN_SI .)
+    ID              reduce using rule 8 (sentencia -> SI expresion ENTONCES sentencias SINO sentencias FIN_SI .)
+    ESCRIBIR        reduce using rule 8 (sentencia -> SI expresion ENTONCES sentencias SINO sentencias FIN_SI .)
+    SI              reduce using rule 8 (sentencia -> SI expresion ENTONCES sentencias SINO sentencias FIN_SI .)
+    MIENTRAS        reduce using rule 8 (sentencia -> SI expresion ENTONCES sentencias SINO sentencias FIN_SI .)
+    FIN_SI          reduce using rule 8 (sentencia -> SI expresion ENTONCES sentencias SINO sentencias FIN_SI .)
+    SINO            reduce using rule 8 (sentencia -> SI expresion ENTONCES sentencias SINO sentencias FIN_SI .)
+    FIN_MIENTRAS    reduce using rule 8 (sentencia -> SI expresion ENTONCES sentencias SINO sentencias FIN_SI .)
+
